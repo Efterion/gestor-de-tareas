@@ -1,0 +1,44 @@
+<article class="task-card" [class.task-card--completed]="task.status === 'completed'">
+  <div class="task-card__header">
+    <div class="task-card__title-block">
+      <h3>{{ task.title }}</h3>
+
+      <div class="task-card__badges">
+        <span
+          class="badge"
+          [class.badge--pending]="task.status === 'pending'"
+          [class.badge--completed]="task.status === 'completed'"
+        >
+          {{ task.status === 'pending' ? 'Pendiente' : 'Completada' }}
+        </span>
+
+        <span
+          class="badge"
+          [class.badge--low]="task.priority === 'low'"
+          [class.badge--medium]="task.priority === 'medium'"
+          [class.badge--high]="task.priority === 'high'"
+        >
+          {{ task.priority === 'low' ? 'Baja' : task.priority === 'medium' ? 'Media' : 'Alta' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <p class="task-card__description">
+    {{ task.description || 'Sin descripción.' }}
+  </p>
+
+  <div class="task-card__meta">
+    <span><strong>Fecha límite:</strong> {{ task.dueDate }}</span>
+  </div>
+
+  <div class="task-card__actions">
+    <button type="button" class="action-button action-button--secondary" (click)="onToggleStatus()">
+      {{ task.status === 'pending' ? 'Marcar completada' : 'Marcar pendiente' }}
+    </button>
+
+    <button type="button" class="action-button action-button--danger" (click)="onDelete()">
+      Eliminar
+    </button>
+  </div>
+</article>

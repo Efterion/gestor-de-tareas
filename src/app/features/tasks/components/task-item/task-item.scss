@@ -1,0 +1,100 @@
+.task-card {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.task-card--completed {
+  opacity: 0.85;
+}
+
+.task-card__header {
+  margin-bottom: 12px;
+}
+
+.task-card__title-block {
+  display: grid;
+  gap: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #111827;
+  }
+}
+
+.task-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-card__description {
+  margin: 0 0 14px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.task-card__meta {
+  margin-bottom: 16px;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.task-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badge--pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--completed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge--low {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.badge--medium {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.badge--high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.action-button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-button--secondary {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.action-button--danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}

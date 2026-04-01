@@ -1,0 +1,16 @@
+@if (tasks.length > 0) {
+  <div class="task-list">
+    @for (task of tasks; track task.id) {
+      <app-task-item
+        [task]="task"
+        (toggleStatus)="onToggleTaskStatus($event)"
+        (delete)="onDeleteTask($event)"
+      ></app-task-item>
+    }
+  </div>
+} @else {
+  <div class="empty-state">
+    <h3>No hay tareas todavía</h3>
+    <p>Crea tu primera tarea usando el formulario.</p>
+  </div>
+}

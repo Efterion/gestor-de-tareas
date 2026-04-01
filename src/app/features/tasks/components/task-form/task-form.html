@@ -1,0 +1,58 @@
+<section class="task-form-card">
+  <div class="task-form-card__header">
+    <h3>Nueva tarea</h3>
+    <p>Completa el formulario para añadir una tarea al listado</p>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+    <div class="form-field">
+      <label for="title">Título</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Ej. Preparar README del proyecto"
+        />
+        <small class="error" [class.visible]="isFieldInvalid('title')">
+          El título es obligatorio y debe tener como maximo 60 caracteres.
+        </small>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Descripción</label>
+      <textarea
+        id="description"
+        rows="4"
+        formControlName="description"
+        placeholder="Describe brevemente la tarea"
+        >
+      </textarea>
+      <small class="error">[class.visible]="isFieldInvalid('description')">
+        La descripción puede tener como máximo 180 caracteres.
+      </small>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="priority">Prioridad</label>
+        <select id="priority" formControlName="priority">
+          <option value="low">Baja</option>
+          <option value="medium">Media</option>
+          <option value="high">Alta</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="dueDate">Fecha límite</label>
+        <input id="dueDate" type="date" formControlName="dueDate" />
+        <small class="error" [class.visible]="isFieldInvalid('dueDate')">
+          La fecha límite es obligatoria.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-button">
+      Añadir tarea
+    </button>
+  </form>
+</section>

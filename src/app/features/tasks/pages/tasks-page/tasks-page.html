@@ -1,0 +1,32 @@
+<section class="tasks-page">
+  <div class="page-header">
+    <h2>Gestor de tareas</h2>
+    <p>
+      En este proyecto estamos construyendo un CRUD de tareas con filtros,
+      prioridades, estado y persistencia en localStorage.
+    </p>
+
+    <div class="info-box">
+      <strong>Estado actual:</strong>
+      <span>Listado modular y acciones de completar/eliminar conectadas.</span>
+    </div>
+  </div>
+
+  <div class="tasks-layout">
+    <app-task-form (taskCreated)="createTask($event)"></app-task-form>
+
+    <section class="tasks-list-section">
+      @if (tasks$ | async; as tasks) {
+        <div class="summary-box">
+          <p><strong>Total de tareas:</strong> {{ tasks.length }}</p>
+        </div>
+
+        <app-task-list
+          [tasks]="tasks"
+          (toggleTaskStatus)="toggleTaskStatus($event)"
+          (deleteTask)="deleteTask($event)"
+        ></app-task-list>
+      }
+    </section>
+  </div>
+</section>
